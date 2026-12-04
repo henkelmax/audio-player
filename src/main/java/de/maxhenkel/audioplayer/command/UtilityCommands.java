@@ -12,7 +12,7 @@ import de.maxhenkel.audioplayer.audioloader.AudioStorageManager;
 import de.maxhenkel.audioplayer.audioloader.Metadata;
 import de.maxhenkel.audioplayer.audioplayback.PlayerType;
 import de.maxhenkel.audioplayer.lang.Lang;
-import de.maxhenkel.audioplayer.permission.AudioPlayerPermissionManager;
+import de.maxhenkel.audioplayer.permission.AudioPlayerPermissions;
 import de.maxhenkel.audioplayer.utils.ChatUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -27,8 +27,8 @@ import java.util.*;
 @Command("audioplayer")
 public class UtilityCommands {
 
-    @RequiresPermission(AudioPlayerPermissionManager.APPLY_PERMISSION_STRING)
     @Command("clear")
+    @RequiresFabricPermission(value = AudioPlayerPermissions.APPLY_PERMISSION, level = 0)
     public void clear(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
@@ -47,8 +47,8 @@ public class UtilityCommands {
         context.getSource().sendSuccess(() -> Lang.translatable("audioplayer.item_clear_successful"), false);
     }
 
-    @RequiresPermission(AudioPlayerPermissionManager.APPLY_PERMISSION_STRING)
     @Command("tooltip")
+    @RequiresFabricPermission(value = AudioPlayerPermissions.APPLY_PERMISSION, level = 0)
     public void tooltip(CommandContext<CommandSourceStack> context, @Name("name") GreedyString name) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ItemStack itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
@@ -63,8 +63,8 @@ public class UtilityCommands {
         context.getSource().sendSuccess(() -> Lang.translatable("audioplayer.item_rename_tooltip_successful"), false);
     }
 
-    @RequiresPermission(AudioPlayerPermissionManager.RENAME_PERMISSION_STRING)
     @Command("rename")
+    @RequiresFabricPermission(value = AudioPlayerPermissions.RENAME_PERMISSION, level = 0)
     public void rename(CommandContext<CommandSourceStack> context, @Name("audio") AudioFileMetadata metadata, @Name("new_name") String name) throws CommandSyntaxException {
         boolean isAdmin = context.getSource().permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.ADMINS));
         if (!isAdmin) {

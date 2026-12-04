@@ -8,7 +8,6 @@ import de.maxhenkel.audioplayer.audioloader.converter.FfmpegConverter;
 import de.maxhenkel.audioplayer.command.*;
 import de.maxhenkel.audioplayer.config.ServerConfig;
 import de.maxhenkel.audioplayer.lang.Lang;
-import de.maxhenkel.audioplayer.permission.AudioPlayerPermissionManager;
 import de.maxhenkel.audioplayer.utils.ComponentUtils;
 import de.maxhenkel.audioplayer.webserver.WebServerEvents;
 import de.maxhenkel.configbuilder.ConfigBuilder;
@@ -40,7 +39,7 @@ public class AudioPlayerMod implements ModInitializer {
                             UtilityCommands.class,
                             VolumeCommands.class,
                             PlayCommands.class
-                    ).setPermissionManager(AudioPlayerPermissionManager.INSTANCE)
+                    )
                     .addArgumentTypes(registry -> {
                         registry.register(ServerFileArgument.class, new ServerFileArgument.ServerFileArgumentSupplier(), new ServerFileArgument.ServerFileArgumentTypeConverter());
                         registry.register(AudioFileMetadata.class, new AudioFileArgument.Supplier(), new AudioFileArgument.TypeConverter());

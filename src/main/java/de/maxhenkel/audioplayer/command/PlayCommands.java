@@ -2,21 +2,18 @@ package de.maxhenkel.audioplayer.command;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import de.maxhenkel.admiral.annotations.Command;
-import de.maxhenkel.admiral.annotations.Min;
-import de.maxhenkel.admiral.annotations.Name;
-import de.maxhenkel.admiral.annotations.RequiresPermission;
+import de.maxhenkel.admiral.annotations.*;
 import de.maxhenkel.audioplayer.api.data.AudioFileMetadata;
 import de.maxhenkel.audioplayer.audioplayback.PlayerManager;
 import de.maxhenkel.audioplayer.lang.Lang;
-import de.maxhenkel.audioplayer.permission.AudioPlayerPermissionManager;
+import de.maxhenkel.audioplayer.permission.AudioPlayerPermissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 @Command("audioplayer")
-@RequiresPermission(AudioPlayerPermissionManager.PLAY_COMMAND_PERMISSION_STRING)
+@RequiresFabricPermission(value = AudioPlayerPermissions.PLAY_COMMAND_PERMISSION, level = 2)
 public class PlayCommands {
 
     @Command("play")

@@ -5,7 +5,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import de.maxhenkel.admiral.annotations.*;
 import de.maxhenkel.audioplayer.audioloader.AudioStorageManager;
 import de.maxhenkel.audioplayer.lang.Lang;
-import de.maxhenkel.audioplayer.permission.AudioPlayerPermissionManager;
+import de.maxhenkel.audioplayer.permission.AudioPlayerPermissions;
 import net.minecraft.commands.CommandSourceStack;
 
 import javax.annotation.Nullable;
@@ -13,7 +13,7 @@ import java.text.DecimalFormat;
 import java.util.UUID;
 
 @Command("audioplayer")
-@RequiresPermission(AudioPlayerPermissionManager.VOLUME_PERMISSION_STRING)
+@RequiresFabricPermission(value = AudioPlayerPermissions.VOLUME_PERMISSION, level = 0)
 public class VolumeCommands {
 
     public static final DecimalFormat PERCENT_FORMAT = new DecimalFormat("#.00");

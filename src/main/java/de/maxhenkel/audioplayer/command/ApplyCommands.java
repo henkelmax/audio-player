@@ -8,7 +8,7 @@ import de.maxhenkel.audioplayer.api.data.AudioFileMetadata;
 import de.maxhenkel.audioplayer.audioloader.AudioData;
 import de.maxhenkel.audioplayer.audioloader.AudioStorageManager;
 import de.maxhenkel.audioplayer.lang.Lang;
-import de.maxhenkel.audioplayer.permission.AudioPlayerPermissionManager;
+import de.maxhenkel.audioplayer.permission.AudioPlayerPermissions;
 import de.maxhenkel.audioplayer.audioplayback.PlayerType;
 import de.maxhenkel.configbuilder.entry.ConfigEntry;
 import net.minecraft.commands.CommandSourceStack;
@@ -29,7 +29,7 @@ import java.util.UUID;
 import java.util.function.Function;
 
 @Command("audioplayer")
-@RequiresPermission(AudioPlayerPermissionManager.APPLY_PERMISSION_STRING)
+@RequiresFabricPermission(value = AudioPlayerPermissions.APPLY_PERMISSION, level = 0)
 public class ApplyCommands {
 
     @Command("apply")
