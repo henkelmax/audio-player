@@ -16,7 +16,8 @@ java {
 }
 
 dependencies {
-    include(implementation("maven.modrinth:admiral:${admiral_version}+fabric"))
+    //include(implementation("maven.modrinth:admiral:${admiral_version}+fabric"))
+    include(implementation("de.maxhenkel.admiral:admiral-fabric:${admiral_version}"))
 
     implementation("com.googlecode.soundlibs:mp3spi:${mp3spi_version}") {
         exclude group: 'junit', module: 'junit'

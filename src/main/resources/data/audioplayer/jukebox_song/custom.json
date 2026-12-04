@@ -4,5 +4,7 @@
     "text": ""
   },
   "length_in_seconds": 1.0,
-  "sound_event": "minecraft:intentionally_empty"
+  "sound_event": {
+    "sound_id": "audioplayer:empty"
+  }
 }

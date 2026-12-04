@@ -12,6 +12,11 @@ import de.maxhenkel.admiral.argumenttype.ArgumentTypeSupplier;
 import de.maxhenkel.audioplayer.AudioPlayerMod;
 import de.maxhenkel.audioplayer.audioloader.AudioStorageManager;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -36,12 +41,12 @@ public class ServerFileArgument {
 
         @Override
         public ArgumentType<String> get() {
-            return StringArgumentType.string();
+            return StringArgument.string();
         }
 
         @Override
         public SuggestionProvider<CommandSourceStack> getSuggestionProvider() {
-            return new ServerFileSuggestionProvider();
+            return SuggestionProviders.serverOnly(new ServerFileSuggestionProvider());
         }
     }
 
@@ -54,10 +59,10 @@ public class ServerFileArgument {
         }
     }
 
-    public static final class ServerFileSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+    public static final class ServerFileSuggestionProvider implements ServerOnlyCustomSuggestion {
 
         @Override
-        public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) throws CommandSyntaxException {
+        public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
             Path uploadFolder = AudioStorageManager.getUploadFolder();
             try (Stream<Path> uploadFiles = Files.list(uploadFolder)) {
                 uploadFiles.filter(Files::isRegularFile).forEach(path -> builder.suggest(StringArgumentType.escapeIfRequired(path.getFileName().toString())));

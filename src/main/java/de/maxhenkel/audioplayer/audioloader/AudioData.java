@@ -18,7 +18,6 @@ import de.maxhenkel.audioplayer.utils.upgrade.ItemUpgrader;
 import de.maxhenkel.configbuilder.entry.ConfigEntry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -291,10 +290,7 @@ public class AudioData implements de.maxhenkel.audioplayer.api.data.AudioData {
         }
 
         TooltipDisplay tooltipDisplay = stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
-        LinkedHashSet<DataComponentType<?>> hiddenComponents = new LinkedHashSet<>(tooltipDisplay.hiddenComponents());
-        hiddenComponents.add(DataComponents.JUKEBOX_PLAYABLE);
-        hiddenComponents.add(DataComponents.INSTRUMENT);
-        stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(tooltipDisplay.hideTooltip(), hiddenComponents));
+        stack.set(DataComponents.TOOLTIP_DISPLAY, tooltipDisplay.withHidden(DataComponents.JUKEBOX_PLAYABLE, true).withHidden(DataComponents.INSTRUMENT, true));
 
         ItemEvents.APPLY.invoker().accept(new ApplyEventImpl(this, stack));
     }
@@ -345,10 +341,7 @@ public class AudioData implements de.maxhenkel.audioplayer.api.data.AudioData {
 
         TooltipDisplay tooltipDisplay = stack.get(DataComponents.TOOLTIP_DISPLAY);
         if (tooltipDisplay != null) {
-            LinkedHashSet<DataComponentType<?>> hiddenComponents = new LinkedHashSet<>(tooltipDisplay.hiddenComponents());
-            hiddenComponents.remove(DataComponents.JUKEBOX_PLAYABLE);
-            hiddenComponents.remove(DataComponents.INSTRUMENT);
-            stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(tooltipDisplay.hideTooltip(), hiddenComponents));
+            stack.set(DataComponents.TOOLTIP_DISPLAY, tooltipDisplay.withHidden(DataComponents.JUKEBOX_PLAYABLE, false).withHidden(DataComponents.INSTRUMENT, false));
         }
 
         if (stack.has(DataComponents.LORE)) {

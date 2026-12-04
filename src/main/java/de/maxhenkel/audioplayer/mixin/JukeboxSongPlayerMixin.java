@@ -103,7 +103,7 @@ public abstract class JukeboxSongPlayerMixin implements CustomJukeboxSongPlayer 
         }
 
         if (shouldEmitJukeboxPlayingEvent()) {
-            spawnMusicParticles(levelAccessor, blockPos);
+            spawnMusicParticles(levelAccessor);
         }
         ticksSinceSongStarted++;
     }
@@ -130,7 +130,6 @@ public abstract class JukeboxSongPlayerMixin implements CustomJukeboxSongPlayer 
     protected abstract boolean shouldEmitJukeboxPlayingEvent();
 
     @Shadow
-    private static void spawnMusicParticles(LevelAccessor levelAccessor, BlockPos blockPos) {
-    }
+    protected abstract void spawnMusicParticles(LevelAccessor level);
 
 }

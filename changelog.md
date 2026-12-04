@@ -1,1 +1,1 @@
-- Fixed incompatibility with `SimpleVoice-Geyser`
+- Updated to 26.4

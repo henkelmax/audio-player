@@ -2,7 +2,6 @@ package de.maxhenkel.audioplayer.command;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
@@ -17,7 +16,11 @@ import de.maxhenkel.audioplayer.audioloader.AudioStorageManager;
 import de.maxhenkel.audioplayer.audioloader.FileMetadataManager;
 import de.maxhenkel.audioplayer.lang.Lang;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.MinecraftServer;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -30,11 +33,11 @@ public class AudioFileArgument {
 
     public static class Supplier implements ArgumentTypeSupplier<CommandSourceStack, AudioFileMetadata, String> {
         public ArgumentType<String> get() {
-            return StringArgumentType.string();
+            return StringArgument.string();
         }
 
         public SuggestionProvider<CommandSourceStack> getSuggestionProvider() {
-            return new SuggestionsProvider();
+            return SuggestionProviders.serverOnly(new SuggestionsProvider());
         }
     }
 
@@ -65,10 +68,11 @@ public class AudioFileArgument {
         }
     }
 
-    public static final class SuggestionsProvider implements SuggestionProvider<CommandSourceStack> {
-        public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) throws CommandSyntaxException {
+    public static final class SuggestionsProvider implements ServerOnlyCustomSuggestion {
+        @Override
+        public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
             if (builder.getRemaining().isEmpty()) {
-                return SharedSuggestionProvider.suggest(List.of(""), builder);
+                return SuggestionContext.suggest(List.of(""), builder);
             }
 
             String input = builder.getRemaining();
